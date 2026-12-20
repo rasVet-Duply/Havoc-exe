@@ -5,10 +5,6 @@ on:
   push:
     branches: [main, master]
 
-defaults:
-  run:
-    working-directory: Havoc
-
 jobs:
   exe:
     runs-on: windows-latest
@@ -18,13 +14,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: Havoc/package-lock.json
+
+      - name: Find project folder
+        shell: bash
+        run: |
+          FILE=$(find . -name package.json -not -path "*/node_modules/*" | head -n 1)
+          DIR=$(dirname "$FILE")
+          echo "Project folder: $DIR"
+          echo "APP_DIR=$DIR" >> "$GITHUB_ENV"
 
       - name: Install dependencies
-        run: npm ci
+        working-directory: ${{ env.APP_DIR }}
+        run: npm install --no-audit --no-fund
 
       - name: Build installer and portable exe
+        working-directory: ${{ env.APP_DIR }}
         run: npm run dist:win
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
@@ -33,5 +37,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: havoc-windows-exe
-          path: Havoc/release/*.exe
+          path: ${{ env.APP_DIR }}/release/*.exe
           if-no-files-found: error
