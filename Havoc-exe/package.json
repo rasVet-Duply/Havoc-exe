@@ -75,28 +75,21 @@
     ],
     "win": {
       "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "portable",
-          "arch": [
-            "x64"
-          ]
-        }
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
       ],
-      "icon": "resources/windows/icon.ico",
-      "artifactName": "Havoc-${version}-${arch}-${target}.${ext}"
+      "icon": "resources/windows/icon.ico"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "installerIcon": "resources/windows/icon.ico",
-      "uninstallerIcon": "resources/windows/icon.ico"
+      "uninstallerIcon": "resources/windows/icon.ico",
+      "artifactName": "Havoc-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Havoc-Portable-${version}.${ext}"
     }
   }
 }
